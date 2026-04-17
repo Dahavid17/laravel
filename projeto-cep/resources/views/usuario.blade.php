@@ -60,7 +60,7 @@
 <form method='POST' action='/usuario/salvar'>
     @csrf
     Nome: <input type='text' id='nome' name='nome'>
-    <p></p>
+    <p id="mensagemNome"></p>
     Email: <input type='text' id='email' name='email'>
     CEP: <input type='text' id='cep' name='cep'>
     Rua: <input type='text' id='rua' name='rua'>
@@ -106,6 +106,7 @@ salvar.addEventListener('click', function(event) {
 });
 
 let nome = document.getElementById('nome');
+let mensagemNome = document.getElementById('mensagemNome');
 nome.addEventListener("keyup", function (){
     if (nome.value.trim() === "") {
         alert('O campo nome não pode estar vazio.');
