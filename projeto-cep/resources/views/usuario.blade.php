@@ -55,14 +55,22 @@
         background: #7f1ad8;
         transform: scale(1.03);
     }
+
+    p {
+    margin-top: 3px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
 </style>
 
 <form method='POST' action='/usuario/salvar'>
     @csrf
-    Nome: <input type='text' id='nome' name='nome'>
+    Nome (obrigatório): <input type='text' id='nome' name='nome'>
     <p id="mensagemNome"></p>
-    Email: <input type='text' id='email' name='email'>
-    CEP: <input type='text' id='cep' name='cep'>
+    Email (obrigatório): <input type='text' id='email' name='email'>
+    <p id="mensagemEmail"></p>
+    CEP (obrigatório): <input type='text' id='cep' name='cep'>
+    <p id="mensagemCep"></p>
     Rua: <input type='text' id='rua' name='rua'>
     Bairro: <input type='text' id='bairro' name='bairro'>
     Cidade: <input type='text' id='cidade' name='cidade'>
@@ -89,28 +97,49 @@
     }
 );
 
-
-let salvar = document.getElementById('salvar');
-salvar.addEventListener('click', function(event) {
-    event.preventDefault();
-    let nome = document.getElementById('nome').value;
-    let email = document.getElementById('email').value;
-    let cep = document.getElementById('cep').value;
-
-    if (!nome || !email || !cep) {
-        alert('Por favor, preencha todos os campos.');
-        return;
-    }
-
-    event.target.form.submit();
-});
-
 let nome = document.getElementById('nome');
 let mensagemNome = document.getElementById('mensagemNome');
 nome.addEventListener("keyup", function (){
     if (nome.value.trim() === "") {
-        alert('O campo nome não pode estar vazio.');
-        return;
+        mensagemNome.textContent = "O nome é obrigatório.";
+        mensagemNome.style.color = "red";
+    } else {
+        mensagemNome.textContent = "Válido.";
+        mensagemNome.style.color = "green";
+    }
+})
+
+let email = document.getElementById('email');
+let mensagemEmail = document.getElementById('mensagemEmail');
+let regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+email.addEventListener("keyup", function (){
+    if (!regexEmail.test(email.value.trim())) {
+        mensagemEmail.textContent = "Digite um email válido. (exemplo: texto@texto.com)";
+        mensagemEmail.style.color = "red";
+    } else {
+        mensagemEmail.textContent = "Válido.";
+        mensagemEmail.style.color = "green";
+    }
+})
+
+let cep = document.getElementById('cep');
+let mensagemCep = document.getElementById('mensagemCep');
+cep.addEventListener("keyup", function (){
+    let cepLimpo = cep.value.replace(/\D/g, '');
+    if (cepLimpo.length !== 8) {
+        mensagemCep.textContent = "O CEP deve conter 8 dígitos.";
+        mensagemCep.style.color = "red";
+    } else {
+        mensagemCep.textContent = "Válido.";
+        mensagemCep.style.color = "green";
+    }
+})  
+
+let salvar = document.getElementById('salvar');
+salvar.addEventListener("click", function (event){
+    if (nome.value.trim() === "" || !regexEmail.test(email.value.trim()) || cep.value.replace(/\D/g, '').length !== 8) {
+        event.preventDefault();
+        alert("Por favor, corrija os erros antes de salvar.");
     }
 })
 </script>
